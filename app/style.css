@@ -1,4 +1,7 @@
-/* ARUNIKA — kertas arsip, tinta laut, aksen vermilion. Satu grid, jarak konsisten 14px. */
+/* LENTERA — kertas arsip, tinta laut, aksen vermilion. Satu grid, jarak konsisten 14px. */
+/* v5: kompresi vertikal cover (hero + panel dipadatkan ~100px) agar strip IPM 2026
+   + ASEAN muat dalam 800px; ubin peta dipadatkan agar 6 ubin Papua + rank-list
+   terlihat di shot 2; kelas .good/.bad menggantikan .up/.down yang menyesatkan. */
 :root {
   --paper: #f7f3ea;
   --paper2: #fffdf6;
@@ -25,7 +28,7 @@ a { color: var(--ink); }
 
 /* ---- header ---- */
 .topbar {
-  max-width: 1240px; margin: 0 auto; padding: 10px 20px;
+  max-width: 1240px; margin: 0 auto; padding: 9px 20px;
   display: flex; align-items: center; gap: 18px;
   border-bottom: 2px solid var(--ink);
 }
@@ -61,9 +64,9 @@ a { color: var(--ink); }
 }
 
 /* ---- layout umum ---- */
-main { max-width: 1240px; margin: 0 auto; padding: 12px 20px 22px; }
+main { max-width: 1240px; margin: 0 auto; padding: 10px 20px 18px; }
 .foot {
-  max-width: 1240px; margin: 0 auto; padding: 14px 20px 26px;
+  max-width: 1240px; margin: 0 auto; padding: 12px 20px 22px;
   border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px;
   display: grid; gap: 4px;
 }
@@ -72,23 +75,23 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
 .kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); }
 
 /* ---- hero ---- */
-.hero { padding: 4px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
-.hero h1 { font-size: 24px; line-height: 1.15; max-width: 1050px; }
+.hero { padding: 2px 0 7px; border-bottom: 1px solid var(--line); margin-bottom: 9px; }
+.hero h1 { font-size: 22px; line-height: 1.15; max-width: 1050px; }
 .hero h1 em { font-style: normal; color: var(--accent); }
-.hero p { margin-top: 6px; color: var(--ink2); font-size: 14.5px; max-width: 1050px; }
-.hero .src { display: block; margin-top: 5px; }
+.hero p { margin-top: 5px; color: var(--ink2); font-size: 14px; max-width: 1050px; }
+.hero .src { display: block; margin-top: 4px; }
 
 /* ---- grid home ---- */
-.home-grid { display: grid; grid-template-columns: 1fr 392px; gap: 14px; align-items: start; }
+.home-grid { display: grid; grid-template-columns: 1fr 392px; gap: 12px; align-items: start; }
 .panel {
   background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  padding: 10px 16px;
+  padding: 9px 15px;
 }
-.panel h2 { font-size: 19px; margin-bottom: 2px; }
-.panel .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+.panel h2 { font-size: 18px; margin-bottom: 1px; }
+.panel .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 7px; }
 
 /* ---- duel ---- */
-.duel-head { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+.duel-head { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 8px; }
 .duel-prov { text-align: center; }
 .duel-prov label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 .duel-prov select {
@@ -101,8 +104,8 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
 .vs .score b { color: var(--accent); }
 .vs .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); margin-top: 2px; }
 .duel-row {
-  display: grid; grid-template-columns: 118px 1fr 62px 1fr 118px; gap: 8px;
-  align-items: center; padding: 4px 0; border-top: 1px solid #ece7d8;
+  display: grid; grid-template-columns: 150px 1fr 62px 1fr 150px; gap: 8px;
+  align-items: center; padding: 3px 0; border-top: 1px solid #ece7d8;
 }
 .duel-row .lab { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
 .duel-row .lab small { display: block; font-weight: 400; color: var(--muted); font-size: 10.5px; }
@@ -115,61 +118,72 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
 .bar.right { transform: scaleX(-1); }
 .duel-row .mid { text-align: center; font-size: 11px; color: var(--muted); font-weight: 700; }
 .verdict {
-  margin-top: 8px; padding: 7px 12px; background: #fdf3ee; border: 1px solid #f0c9b8;
+  margin-top: 7px; padding: 6px 12px; background: #fdf3ee; border: 1px solid #f0c9b8;
   border-radius: 8px; font-size: 13.5px; line-height: 1.45;
 }
 .verdict b { color: var(--accent); }
+.second-duel {
+  margin-top: 6px; padding: 5px 12px; background: #eef4f2; border: 1px solid #bcd8d2;
+  border-radius: 8px; font-size: 12.5px; line-height: 1.4; color: var(--ink2);
+}
+.second-duel b { color: var(--teal); }
 .duel-note { margin-top: 6px; }
 
 /* ---- rail kanan: time machine + berubah ---- */
-.rail { display: grid; gap: 10px; }
-.tm-slider { display: flex; align-items: center; gap: 10px; margin: 4px 0 0; }
+.rail { display: grid; gap: 9px; }
+.tm-slider { display: flex; align-items: center; gap: 10px; margin: 3px 0 0; }
 .tm-slider input[type="range"] { flex: 1; accent-color: var(--accent); height: 26px; }
 .tm-year { font-family: Georgia, serif; font-size: 26px; font-weight: 700; min-width: 64px; text-align: right; }
 .tm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.tm-cell { border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; background: var(--paper2); }
+.tm-cell { border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; background: var(--paper2); }
 .tm-cell .t { font-size: 11.5px; font-weight: 700; color: var(--muted); }
 .tm-cell .v { font-family: Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.15; }
 .tm-cell .d { font-size: 11px; color: var(--ink2); }
-.tm-cell .d .up { color: var(--teal); font-weight: 700; }
-.tm-cell .d .down { color: var(--accent); font-weight: 700; }
-.change { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.tm-cell .d .good { color: var(--teal); font-weight: 700; }
+.tm-cell .d .bad { color: var(--accent); font-weight: 700; }
+.change { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; }
 .change-item { border-left: 3px solid var(--teal); padding: 2px 0 2px 10px; }
 .change-item .t { font-size: 13.5px; font-weight: 700; }
 .change-item .d { font-size: 12px; color: var(--ink2); }
 .change-item .n { font-size: 10.5px; color: var(--muted); }
 
-/* ---- strip ASEAN ---- */
-.asean { margin-top: 10px; }
+/* ---- baris bawah cover: ASEAN + IPM 2026 ---- */
+.duo-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-top: 10px; }
 .asean-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 6px; }
-.asean-item .nm { font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; }
+.asean-item .nm { font-size: 11.5px; font-weight: 700; display: flex; justify-content: space-between; gap: 4px; }
 .asean-item .nm span:last-child { font-variant-numeric: tabular-nums; }
 .asean-item .bar { margin-top: 4px; height: 10px; }
 .asean-item .bar i { background: #9aa5b8; }
 .asean-item.idn .bar i { background: var(--accent); }
 .asean-item.idn .nm { color: var(--accent); }
+.ipm5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 6px; }
+.ipm5-item .nm { font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; }
+.ipm5-item .nm span:last-child { font-variant-numeric: tabular-nums; }
+.ipm5-item .bar { margin-top: 4px; height: 10px; }
+.ipm5-item .bar i { background: var(--teal); }
+.ipm5-item:first-child .bar i { background: var(--accent); }
 
 /* ---- peta tile ---- */
-.region { margin-bottom: 16px; }
-.region h3 { font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink2); margin-bottom: 6px; }
-.tiles { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.region { margin-bottom: 8px; }
+.region h3 { font-size: 12.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink2); margin-bottom: 3px; }
+.tiles { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
 .tile {
-  border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px 6px;
-  background: var(--card); cursor: pointer; text-align: left; min-height: 58px;
+  border: 1px solid var(--line); border-radius: 7px; padding: 4px 7px 3px;
+  background: var(--card); cursor: pointer; text-align: left; min-height: 42px;
 }
 .tile:hover { border-color: var(--ink); }
 .tile.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
-.tile .tn { font-size: 11.5px; font-weight: 700; line-height: 1.15; display: block; }
-.tile .tv { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; display: block; }
+.tile .tn { font-size: 11px; font-weight: 700; line-height: 1.15; display: block; }
+.tile .tv { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; display: block; }
 .tile .tt { font-size: 10px; color: var(--muted); display: block; }
 .tile.hot { background: #fdf3ee; border-color: #eec4b2; }
 .tile.cold { background: #eef4f2; border-color: #bcd8d2; }
-.tile-detail { margin-top: 10px; }
-.rank-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.tile-detail { margin-top: 9px; }
+.rank-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
 .rank-list { list-style: none; }
 .rank-list li {
   display: flex; justify-content: space-between; gap: 8px;
-  padding: 6px 0; border-top: 1px solid #ece7d8; font-size: 13.5px;
+  padding: 5px 0; border-top: 1px solid #ece7d8; font-size: 13.5px;
 }
 .rank-list li b { font-variant-numeric: tabular-nums; }
 .rank-list li .rk { color: var(--muted); font-size: 12px; min-width: 22px; }
@@ -197,8 +211,8 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
   .search { margin-left: 0; flex: 1; }
   .search input { flex: 1; width: auto; }
   .fresh { display: none; }
-  .hero h1 { font-size: 24px; }
-  .home-grid, .trend-grid, .rank-cols { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 22px; }
+  .home-grid, .trend-grid, .rank-cols, .duo-row { grid-template-columns: 1fr; }
   .tiles { grid-template-columns: repeat(4, 1fr); }
   .asean-bars { grid-template-columns: repeat(2, 1fr); }
   .duel-row { grid-template-columns: 86px 1fr 44px 1fr 86px; gap: 6px; }
