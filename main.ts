@@ -1,4 +1,4 @@
-// ARUNIKA — hand-in program (Node 22, standard library only). The site is this
+// LENTERA — hand-in program (Node 22, standard library only). The site is this
 // directory's app/ folder: plain static files a browser opens at app/index.html
 // (ES modules, CSS, no build step), its content held in its own files: nothing it
 // runs, styles or shows loads over the network. This program copies app/ and
@@ -11,6 +11,7 @@
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// LENTERA v5 — IPM 2026 refresh (BPS 5 Nov 2026); brand sensus-0.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
