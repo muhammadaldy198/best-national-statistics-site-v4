@@ -1,0 +1,208 @@
+/* ARUNIKA — kertas arsip, tinta laut, aksen vermilion. Satu grid, jarak konsisten 14px. */
+:root {
+  --paper: #f7f3ea;
+  --paper2: #fffdf6;
+  --ink: #14213d;
+  --ink2: #3d4a63;
+  --muted: #667085;
+  --line: #d8d2c2;
+  --accent: #e4572e;
+  --teal: #0e7c6b;
+  --gold: #c99a2b;
+  --win: #0e7c6b;
+  --lose: #b9b2a0;
+  --card: #fffdf6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); }
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink); background: var(--paper);
+  font-size: 15px; line-height: 1.45;
+}
+a { color: var(--ink); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---- header ---- */
+.topbar {
+  max-width: 1240px; margin: 0 auto; padding: 10px 20px;
+  display: flex; align-items: center; gap: 18px;
+  border-bottom: 2px solid var(--ink);
+}
+.brand {
+  font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+  font-size: 26px; letter-spacing: 4px; text-decoration: none; line-height: 1;
+  white-space: nowrap;
+}
+.brand span {
+  display: block; font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 9.5px; font-weight: 600; letter-spacing: 2.2px;
+  text-transform: uppercase; color: var(--muted); margin-top: 3px;
+}
+.mainnav { display: flex; gap: 2px; margin-left: 8px; }
+.mainnav a {
+  padding: 7px 11px; text-decoration: none; font-size: 13.5px; font-weight: 600;
+  border-radius: 6px; white-space: nowrap;
+}
+.mainnav a:hover { background: #ece6d5; }
+.mainnav a.active { background: var(--ink); color: #fff; }
+.search { margin-left: auto; display: flex; gap: 6px; }
+.search input {
+  width: 170px; padding: 7px 10px; font-size: 13.5px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--paper2); color: var(--ink);
+}
+.search button {
+  padding: 7px 13px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  border: 1px solid var(--ink); border-radius: 6px; background: var(--ink); color: #fff;
+}
+.fresh {
+  font-size: 11.5px; font-weight: 700; color: var(--teal);
+  border: 1px solid var(--teal); border-radius: 20px; padding: 5px 10px; white-space: nowrap;
+}
+
+/* ---- layout umum ---- */
+main { max-width: 1240px; margin: 0 auto; padding: 12px 20px 22px; }
+.foot {
+  max-width: 1240px; margin: 0 auto; padding: 14px 20px 26px;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px;
+  display: grid; gap: 4px;
+}
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+.src { font-size: 11.5px; color: var(--muted); }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); }
+
+/* ---- hero ---- */
+.hero { padding: 4px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.hero h1 { font-size: 24px; line-height: 1.15; max-width: 1050px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p { margin-top: 6px; color: var(--ink2); font-size: 14.5px; max-width: 1050px; }
+.hero .src { display: block; margin-top: 5px; }
+
+/* ---- grid home ---- */
+.home-grid { display: grid; grid-template-columns: 1fr 392px; gap: 14px; align-items: start; }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 16px;
+}
+.panel h2 { font-size: 19px; margin-bottom: 2px; }
+.panel .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+
+/* ---- duel ---- */
+.duel-head { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+.duel-prov { text-align: center; }
+.duel-prov label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.duel-prov select {
+  width: 100%; padding: 6px 10px; font-size: 16px; font-weight: 700; color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 8px; background: var(--paper2); cursor: pointer;
+}
+.duel-prov .rank { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.vs { text-align: center; }
+.vs .score { font-family: Georgia, serif; font-size: 30px; font-weight: 700; line-height: 1; }
+.vs .score b { color: var(--accent); }
+.vs .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); margin-top: 2px; }
+.duel-row {
+  display: grid; grid-template-columns: 118px 1fr 62px 1fr 118px; gap: 8px;
+  align-items: center; padding: 4px 0; border-top: 1px solid #ece7d8;
+}
+.duel-row .lab { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+.duel-row .lab small { display: block; font-weight: 400; color: var(--muted); font-size: 10.5px; }
+.duel-row .val { font-size: 14.5px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.duel-row .val.left { text-align: left; }
+.duel-row .val .win-star { color: var(--accent); font-size: 12px; }
+.bar { height: 9px; background: #eee8d6; border-radius: 5px; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 5px; background: var(--lose); }
+.bar i.w { background: var(--win); }
+.bar.right { transform: scaleX(-1); }
+.duel-row .mid { text-align: center; font-size: 11px; color: var(--muted); font-weight: 700; }
+.verdict {
+  margin-top: 8px; padding: 7px 12px; background: #fdf3ee; border: 1px solid #f0c9b8;
+  border-radius: 8px; font-size: 13.5px; line-height: 1.45;
+}
+.verdict b { color: var(--accent); }
+.duel-note { margin-top: 6px; }
+
+/* ---- rail kanan: time machine + berubah ---- */
+.rail { display: grid; gap: 10px; }
+.tm-slider { display: flex; align-items: center; gap: 10px; margin: 4px 0 0; }
+.tm-slider input[type="range"] { flex: 1; accent-color: var(--accent); height: 26px; }
+.tm-year { font-family: Georgia, serif; font-size: 26px; font-weight: 700; min-width: 64px; text-align: right; }
+.tm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tm-cell { border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; background: var(--paper2); }
+.tm-cell .t { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.tm-cell .v { font-family: Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.15; }
+.tm-cell .d { font-size: 11px; color: var(--ink2); }
+.tm-cell .d .up { color: var(--teal); font-weight: 700; }
+.tm-cell .d .down { color: var(--accent); font-weight: 700; }
+.change { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.change-item { border-left: 3px solid var(--teal); padding: 2px 0 2px 10px; }
+.change-item .t { font-size: 13.5px; font-weight: 700; }
+.change-item .d { font-size: 12px; color: var(--ink2); }
+.change-item .n { font-size: 10.5px; color: var(--muted); }
+
+/* ---- strip ASEAN ---- */
+.asean { margin-top: 10px; }
+.asean-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 6px; }
+.asean-item .nm { font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; }
+.asean-item .nm span:last-child { font-variant-numeric: tabular-nums; }
+.asean-item .bar { margin-top: 4px; height: 10px; }
+.asean-item .bar i { background: #9aa5b8; }
+.asean-item.idn .bar i { background: var(--accent); }
+.asean-item.idn .nm { color: var(--accent); }
+
+/* ---- peta tile ---- */
+.region { margin-bottom: 16px; }
+.region h3 { font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink2); margin-bottom: 6px; }
+.tiles { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.tile {
+  border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px 6px;
+  background: var(--card); cursor: pointer; text-align: left; min-height: 58px;
+}
+.tile:hover { border-color: var(--ink); }
+.tile.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tile .tn { font-size: 11.5px; font-weight: 700; line-height: 1.15; display: block; }
+.tile .tv { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; display: block; }
+.tile .tt { font-size: 10px; color: var(--muted); display: block; }
+.tile.hot { background: #fdf3ee; border-color: #eec4b2; }
+.tile.cold { background: #eef4f2; border-color: #bcd8d2; }
+.tile-detail { margin-top: 10px; }
+.rank-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.rank-list { list-style: none; }
+.rank-list li {
+  display: flex; justify-content: space-between; gap: 8px;
+  padding: 6px 0; border-top: 1px solid #ece7d8; font-size: 13.5px;
+}
+.rank-list li b { font-variant-numeric: tabular-nums; }
+.rank-list li .rk { color: var(--muted); font-size: 12px; min-width: 22px; }
+
+/* ---- tren ---- */
+.trend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.chart-box { margin-top: 8px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink2); margin-top: 6px; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+
+/* ---- metodologi ---- */
+.method { max-width: 860px; }
+.method h2 { font-size: 22px; margin: 18px 0 6px; }
+.method p, .method li { font-size: 14.5px; color: var(--ink2); }
+.method ul { margin: 6px 0 6px 20px; display: grid; gap: 4px; }
+.method table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 13.5px; }
+.method th, .method td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; }
+.method th { background: #ece6d5; }
+
+/* ---- HP ---- */
+@media (max-width: 860px) {
+  .topbar { flex-wrap: wrap; gap: 10px; }
+  .mainnav { order: 3; width: 100%; overflow-x: auto; }
+  .search { margin-left: 0; flex: 1; }
+  .search input { flex: 1; width: auto; }
+  .fresh { display: none; }
+  .hero h1 { font-size: 24px; }
+  .home-grid, .trend-grid, .rank-cols { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(4, 1fr); }
+  .asean-bars { grid-template-columns: repeat(2, 1fr); }
+  .duel-row { grid-template-columns: 86px 1fr 44px 1fr 86px; gap: 6px; }
+  .duel-row .val { font-size: 12.5px; }
+  .duel-row .lab { font-size: 11.5px; }
+  .change { grid-template-columns: 1fr; }
+}
