@@ -1,4 +1,4 @@
-// ARUNIKA — router + wiring kontrol. Satu tugas: hash route -> view, dan semua
+// LENTERA — router + wiring kontrol. Satu tugas: hash route -> view, dan semua
 // kontrol (duel, slider, ubin, cari) benar-benar mengubah tampilan.
 import { YEARS, SERIES } from "./data.js";
 import { state, renderHome, renderMap, renderTrend, renderMethod } from "./views.js";
@@ -37,7 +37,7 @@ function updateTimeMachine() {
     const good = d === null ? null : (goodDown ? d < 0 : d > 0);
     const dTxt = d === null ? "awal seri" : `${d > 0 ? "+" : ""}${fmt(d, key === "gini" ? 3 : 2)} poin vs ${YEARS[yi - 1]}`;
     return `<div class="tm-cell"><div class="t">${s.label} · ${state.year}</div><div class="v">${fmt(v, key === "gini" ? 3 : 2)}${s.unit ? " " + s.unit : ""}</div>
-      <div class="d"><span class="${good === null ? "" : good ? "up" : "down"}">${dTxt}</span></div></div>`;
+      <div class="d"><span class="${good === null ? "" : good ? "good" : "bad"}">${dTxt}</span></div></div>`;
   };
   grid.innerHTML = cell("poor", true) + cell("gini", true) + cell("growth", false) + cell("infl", true);
 }
